@@ -184,7 +184,7 @@ body {
 
 #chatgptHero {
     grid-column: 2;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(images/humanityai.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(images/gpt.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -200,7 +200,7 @@ body {
 
 #claudeHero {
     grid-column: 2;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(images/humanityai.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(images/claude.png);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
