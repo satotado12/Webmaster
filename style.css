@@ -9,14 +9,14 @@
     --box-border: #ddd;
     --btn-bg: #333333;
     --btn-text: #ffffff;
-    --cta-bg: #d1d1d1;
+    --cta-bg: #e8e8e8;
     --cta-text: #000000;
     --active-bg: #2e7d32;
 }
 
-body.dark-mode {
+html.dark-mode, body.dark-mode {
     --bg-color: #121212;
-    --text-color: #ffffff;
+    --text-color: #e6e6e6;
     --wrapper-bg: #121212; 
     --header-bg: #1b5e20;
     --header-text: #ffffff;
@@ -25,9 +25,14 @@ body.dark-mode {
     --box-border: #444444;
     --btn-bg: #f0f0f0;
     --btn-text: #121212;
-    --cta-bg: #444444;
+    --cta-bg: #2a2a2a;
     --cta-text: #ffffff;
     --active-bg: #0d3b12;
+}
+
+body.dark-mode, html.dark-mode {
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 body {
@@ -40,7 +45,6 @@ body {
     justify-content: center;
     transition: background-color 0.3s, color 0.3s;
 }
-
 
 .site-container {
     display: grid;
@@ -55,7 +59,6 @@ body {
     box-sizing: border-box;
     transition: background-color 0.3s;
 }
-
 
 .main-header {
     grid-column: 1 / -1;
@@ -78,7 +81,6 @@ body {
     font-size: 1.1rem;
     opacity: 0.9;
 }
-
 
 .side-bar-nav {
     grid-row: 2 / span 2;
@@ -104,7 +106,6 @@ body {
     gap: 10px;
 }
 
-
 .side-bar-nav a {
     display: block;          
     text-decoration: none;   
@@ -128,13 +129,11 @@ body {
     transform: translateX(4px);
 }
 
-
 .side-bar-nav a.active {
     background-color: var(--active-bg);
     color: #fff;
     border-color: var(--active-bg);
 }
-
 
 #theme-toggle {
     background-color: var(--btn-bg);
@@ -155,17 +154,22 @@ body {
     opacity: 0.85;
 }
 
-
 .sidebar-cta {
     background-color: var(--cta-bg);
     color: var(--cta-text);
-    padding: 25px 10px;
-    text-align: center;
+    padding: 16px 14px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.5;
     border-radius: 6px;
     margin-top: auto;
 }
 
-/* Hero Section */
+.sidebar-cta p {
+    margin: 8px 0 0;
+}
+
+/* Hero Sections */
 #homeHero {
     grid-column: 2;
     background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(images/humanityai.jpg);
@@ -234,9 +238,8 @@ body {
 }
 
 #geminiHero:hover {
-    opacity: 0.7;                     /* Slight hover effect to show it's clickable */
+    opacity: 0.7;
 }
-
 
 #grokHero {
     grid-column: 2;
@@ -258,9 +261,8 @@ body {
 }
 
 #grokHero:hover {
-    opacity: 0.7;                     /* Slight hover effect to show it's clickable */
+    opacity: 0.7;
 }
-
 
 .hero-content h2 {
     font-size: 2.5rem;
@@ -277,7 +279,7 @@ body {
     display: grid;
     grid-template-columns: 2fr 1fr; 
     grid-template-rows: auto auto;
-    gap: 15px;
+    gap: 20px;
     border-radius: 6px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     transition: background-color 0.3s, color 0.3s;
@@ -285,37 +287,38 @@ body {
 
 .text-area-box {
     grid-column: 1;           
-    grid-row: 1 / span 2;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    grid-row: 1;
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+
+.text-area-box h3 {
+    margin: 22px 0 8px;
+    color: #2e7d32;
+    font-size: 1.2rem;
+}
+
+html.dark-mode .text-area-box h3,
+body.dark-mode .text-area-box h3 {
+    color: #66bb6a;
+}
+
+.text-area-box h3:first-child {
+    margin-top: 0;
 }
 
 .text-area-box p {
-    margin: 0;
+    margin: 0 0 14px;
 }
 
-
-.main-content {
-    grid-column: 2;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    padding: 20px;
-    display: grid;
-    grid-template-columns: 2fr 1fr; 
-    grid-template-rows: auto auto;
-    gap: 15px;
-    border-radius: 6px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    transition: background-color 0.3s, color 0.3s;
+.info-list {
+    margin: 0 0 16px;
+    padding-left: 20px;
 }
 
-.text-area-box {
-    grid-column: 1;           
-    grid-row: 1 / span 2;
-    font-size: 0.95rem;
-    line-height: 1.6;
+.info-list li {
+    margin-bottom: 8px;
 }
-
 
 .main-content.full-content {
     display: block; 
@@ -328,12 +331,19 @@ body {
 .cta-center {
     grid-column: 1; 
     grid-row: 2;
-    background-color: var(--cta-bg);
-    color: var(--cta-text);
+    display: block;
+    background-color: var(--header-bg);
+    color: #ffffff;
+    text-decoration: none;
     text-align: center;
-    padding: 12px;
+    padding: 14px;
     border-radius: 6px;
     font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+.cta-center:hover {
+    opacity: 0.9;
 }
 
 .cta-right {
@@ -341,11 +351,52 @@ body {
     grid-row: 1 / span 2;
     background-color: var(--cta-bg);
     color: var(--cta-text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 20px;
     border-radius: 6px;
-    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.cta-right h4 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+}
+
+.cta-right p {
+    margin: 0 0 15px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.quick-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quick-links a {
+    display: block;
+    padding: 10px 12px;
+    background-color: var(--box-bg);
+    color: var(--box-text);
+    border: 1px solid var(--box-border);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.quick-links a:hover {
+    transform: translateX(3px);
+    border-color: #2e7d32;
 }
 
 .footer {
@@ -363,26 +414,18 @@ body {
     transition: background-color 0.3s;
 }
 
-
-
-
-
-
+/* Mobile Layout (Keep at the bottom) */
 @media (max-width: 768px) {
-    
-
     .site-container {
         grid-template-columns: 1fr;
         padding: 10px;
     }
-
 
     .side-bar-nav {
         position: static;
         width: 100%;
         margin-bottom: 20px;
     }
-
 
     .side-bar-nav a, 
     #theme-toggle {
@@ -391,12 +434,10 @@ body {
         text-align: center;
     }
 
-
     .hero, 
     .main-content {
         grid-column: 1;
     }
-
 
     .main-content {
         grid-template-columns: 1fr;
@@ -408,12 +449,4 @@ body {
         grid-column: 1;
         grid-row: auto;
     }
-}
-
-
-/* testing code for screen flash */
-
-body.dark-mode, html.dark-mode {
-    background-color: var(--bg-color);
-    color: var(--text-color);
 }
