@@ -416,17 +416,36 @@ body.dark-mode .text-area-box h3 {
     transition: background-color 0.3s;
 }
 
-/* Mobile Layout (Keep at the bottom) */
+/* Mobile Layout */
 @media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
     .site-container {
         grid-template-columns: 1fr;
         padding: 10px;
     }
 
+    .main-header,
+    .side-bar-nav,
+    .hero,
+    #homeHero,
+    #geminiHero,
+    #grokHero,
+    #chatgptHero,
+    #claudeHero,
+    .main-content,
+    .footer {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
     .side-bar-nav {
         position: static;
-        width: 100%;
-        margin-bottom: 20px;
+        margin-bottom: 10px;
     }
 
     .side-bar-nav a, 
@@ -436,13 +455,9 @@ body.dark-mode .text-area-box h3 {
         text-align: center;
     }
 
-    .hero, 
-    .main-content {
-        grid-column: 1;
-    }
-
     .main-content {
         grid-template-columns: 1fr;
+        padding: 15px;
     }
 
     .text-area-box, 
